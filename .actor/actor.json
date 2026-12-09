@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "sec-edgar-13f-8k-radar-mcp",
+  "title": "SEC EDGAR 8-K, 10-K, 13F, Form 4 & XBRL Radar MCP",
+  "description": "Monitor official US SEC EDGAR public corporate filings (www.sec.gov/files/company_tickers.json, data.sec.gov/submissions, data.sec.gov/api/xbrl/companyfacts, and efts.sec.gov/LATEST/search-index) for 8-K material events, 10-K/10-Q reports, 13F-HR institutional holdings, Form 4 disclosures, and US-GAAP XBRL fundamentals with 0-100 materiality scoring, SEC_FILING_BRIEF.md generation, Zero-PII scrubbing, and Hosted/Stdio MCP support.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

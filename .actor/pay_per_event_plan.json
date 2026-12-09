@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "currency": "USD",
+  "pricingModel": "PAY_PER_EVENT",
+  "events": [
+    {
+      "eventName": "actor-start",
+      "title": "Actor Run Start",
+      "description": "Charged once when an SEC EDGAR 8-K/10-K/13F/Form 4 & XBRL Radar run initializes.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "sec-edgar-query",
+      "title": "SEC EDGAR Official API Query",
+      "description": "Charged per official sec.gov / data.sec.gov / efts.sec.gov JSON API request (company_tickers, submissions, EFTS search page).",
+      "priceUsd": 0.01,
+      "priceMicroUsd": 10000
+    },
+    {
+      "eventName": "xbrl-companyfacts-lookup",
+      "title": "XBRL CompanyFacts Lookup",
+      "description": "Charged per company XBRL US-GAAP/DEI fundamentals lookup via data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json.",
+      "priceUsd": 0.005,
+      "priceMicroUsd": 5000
+    },
+    {
+      "eventName": "filing-signal-emitted",
+      "title": "Scored Corporate Filing Signal Emitted",
+      "description": "Charged per deduplicated, Zero-PII scrubbed, and 0-100 materiality-scored SEC filing signal emitted.",
+      "priceUsd": 0.003,
+      "priceMicroUsd": 3000
+    }
+  ]
+}

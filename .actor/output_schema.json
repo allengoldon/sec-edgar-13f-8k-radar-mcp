@@ -1,0 +1,22 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SEC EDGAR Radar Output",
+  "type": "object",
+  "properties": {
+    "summary": {
+      "type": "string",
+      "title": "Run Summary (JSON)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    },
+    "brief": {
+      "type": "string",
+      "title": "SEC Filing Intelligence Brief (Markdown)",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SEC_FILING_BRIEF.md"
+    },
+    "signals": {
+      "type": "string",
+      "title": "Scored SEC Filing Signals Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "title": "SEC EDGAR 8-K/10-K/13F/Form 4 & XBRL Radar Input",
+  "description": "Query official US SEC EDGAR public JSON APIs (company_tickers.json, submissions, XBRL companyfacts, and EFTS search-index) by ticker, CIK, full-text keywords, SEC form types, 8-K item codes, and lookback window.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "tickers": {
+      "title": "Corporate Tickers",
+      "type": "array",
+      "description": "Optional list of US public company ticker symbols resolved via sec.gov/files/company_tickers.json (for example: AAPL, MSFT, NVDA, BRK-B).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": [
+        "AAPL",
+        "NVDA"
+      ]
+    },
+    "ciks": {
+      "title": "SEC CIK Identifiers",
+      "type": "array",
+      "description": "Optional list of SEC Central Index Keys (for example: 0000320193 or 320193).",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "query": {
+      "title": "Full-Text EDGAR Search Query (EFTS)",
+      "type": "string",
+      "description": "Optional keyword or phrase query executed against official efts.sec.gov/LATEST/search-index (for example: artificial intelligence, acquisition, cyber incident).",
+      "editor": "textfield",
+      "default": "",
+      "prefill": "material definitive agreement"
+    },
+    "keywords": {
+      "title": "Additional Relevance Keywords",
+      "type": "array",
+      "description": "Optional additional keywords used for EFTS query enrichment and 0-100 relevance scoring.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "forms": {
+      "title": "SEC Form Types",
+      "type": "array",
+      "description": "SEC form types to monitor (for example: 8-K, 10-K, 10-Q, 13F-HR, 4, S-1, DEF 14A, SC 13D).",
+      "editor": "stringList",
+      "default": [
+        "8-K",
+        "10-K",
+        "10-Q",
+        "13F-HR",
+        "4"
+      ],
+      "prefill": [
+        "8-K",
+        "10-K",
+        "13F-HR",
+        "4"
+      ]
+    },
+    "eightKItems": {
+      "title": "8-K Item Codes Filter",
+      "type": "array",
+      "description": "Optional Form 8-K item codes filter (for example: 1.01, 1.05, 2.02, 4.02, 5.02). Leave empty to include all items.",
+      "editor": "stringList",
+      "default": [],
+      "prefill": []
+    },
+    "sources": {
+      "title": "SEC EDGAR Data Sources",
+      "type": "array",
+      "description": "Official SEC EDGAR endpoints to query. Supported values: submissions, efts, xbrl_companyfacts.",
+      "editor": "stringList",
+      "default": [
+        "submissions",
+        "efts",
+        "xbrl_companyfacts"
+      ],
+      "prefill": [
+        "submissions",
+        "efts",
+        "xbrl_companyfacts"
+      ]
+    },
+    "lookbackDays": {
+      "title": "Recent Filing Window (Days)",
+      "type": "integer",
+      "description": "Filter filings submitted within the last N days. Set to 0 to include all recent submissions returned by SEC EDGAR.",
+      "editor": "number",
+      "default": 90,
+      "prefill": 90,
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "includeXbrlFacts": {
+      "title": "Enrich Companies with XBRL CompanyFacts",
+      "type": "boolean",
+      "description": "When enabled, fetches data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json for matched companies to attach US-GAAP Revenue, Net Income, Operating Income, Assets, and Cash.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "maxCompanies": {
+      "title": "Max Companies for Submissions & XBRL",
+      "type": "integer",
+      "description": "Maximum number of distinct CIKs queried against submissions and XBRL companyfacts APIs (1-25).",
+      "editor": "number",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 25
+    },
+    "maxPagesPerSource": {
+      "title": "Max EFTS Search Pages",
+      "type": "integer",
+      "description": "Maximum paginated requests issued to efts.sec.gov/LATEST/search-index (1-5).",
+      "editor": "number",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "maxOutputItems": {
+      "title": "Max Output Filing Signals",
+      "type": "integer",
+      "description": "Maximum number of prioritized, Zero-PII corporate filing signals emitted (1-200).",
+      "editor": "number",
+      "default": 30,
+      "prefill": 30,
+      "minimum": 1,
+      "maximum": 200
+    },
+    "userAgent": {
+      "title": "Custom SEC Fair Access User-Agent",
+      "type": "string",
+      "description": "Optional descriptive User-Agent header per SEC Fair Access guidelines (for example: 'YourOrg your-app/1.0 contact@yourdomain.com').",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxBudgetCents": {
+      "title": "Optional Budget Cap (USD Cents)",
+      "type": "integer",
+      "description": "Optional soft budget cap in US cents (for example: 25 means $0.25). Leave at 0 to inherit Apify platform spending limits.",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    }
+  },
+  "required": []
+}

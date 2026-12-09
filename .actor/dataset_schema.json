@@ -1,0 +1,68 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "SEC EDGAR Filing & XBRL Signals",
+      "transformation": {
+        "fields": [
+          "signal_id",
+          "form",
+          "urgency_tier",
+          "materiality_score",
+          "ticker",
+          "company_name",
+          "cik",
+          "filing_date",
+          "eight_k_items_summary",
+          "official_url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "signal_id": {
+            "label": "Signal ID",
+            "format": "text"
+          },
+          "form": {
+            "label": "Form",
+            "format": "text"
+          },
+          "urgency_tier": {
+            "label": "Urgency",
+            "format": "text"
+          },
+          "materiality_score": {
+            "label": "Materiality (0-100)",
+            "format": "number"
+          },
+          "ticker": {
+            "label": "Ticker",
+            "format": "text"
+          },
+          "company_name": {
+            "label": "Company",
+            "format": "text"
+          },
+          "cik": {
+            "label": "CIK",
+            "format": "text"
+          },
+          "filing_date": {
+            "label": "Filing Date",
+            "format": "text"
+          },
+          "eight_k_items_summary": {
+            "label": "8-K Items / Summary",
+            "format": "text"
+          },
+          "official_url": {
+            "label": "SEC EDGAR URL",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}
