@@ -2,7 +2,44 @@
 
 Monitor live US **SEC EDGAR** public corporate filings and **US-GAAP XBRL** financial fundamentals directly via official SEC JSON APIs (`www.sec.gov/files/company_tickers.json`, `data.sec.gov/submissions/CIK{cik}.json`, `data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json`, and `efts.sec.gov/LATEST/search-index`) from a single Apify Actor, `uvx`-installable CLI, or Hosted/Stdio **Model Context Protocol (MCP)** server.
 
+> **Run 24×7 Hosted or Upgrade Your Workflow:**
+> - **Run Hosted on Apify Store / Cloud MCP:** [Apify Store (`devpulse_labs/sec-edgar-13f-8k-radar-mcp`)](https://apify.com/devpulse_labs/sec-edgar-13f-8k-radar-mcp) · [One-Click Hosted MCP (`mcp.apify.com`)](https://mcp.apify.com/?actors=devpulse_labs/sec-edgar-13f-8k-radar-mcp) · [GitHub Source](https://github.com/allengoldon/sec-edgar-13f-8k-radar-mcp)
+> - **Need Ready-to-Use US SEC EDGAR, 13F/8-K & Federal Register Workflows?** → [**US Regulatory, SEC EDGAR & Federal Register Intelligence Pack**](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack)
+> - **Get All 10+ Engineering, GEO, DevSecOps & MCP Kits (Save 60%+):** → [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle)
+> - **Enforce Automated GitHub CI/CD PR Blocking Gates:** → [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate)
+
 Built for financial analysts, corporate compliance teams, legal/IR researchers, institutional 13F observers, and AI research agents requiring structured `8-K` material event parsing, `10-K`/`10-Q`/`13F-HR`/`Form 4` monitoring, US-GAAP XBRL fundamentals with YoY deltas, `0–100` materiality scoring, and Zero-PII `SEC_FILING_BRIEF.md` executive briefs without HTML scraping or paid API keys.
+
+---
+
+## Live Sample Output (Real Engine JSON + `SEC_FILING_BRIEF.md`)
+
+Running `sec-edgar-13f-8k-radar-mcp` extracts materiality-scored 8-K/10-K/13F/Form 4 filings alongside US-GAAP XBRL fundamentals with YoY deltas:
+
+```json
+{
+  "signal_id": "sec:0001045810-26-000215",
+  "source": "submissions",
+  "cik": "0001045810",
+  "ticker": "NVDA",
+  "company_name": "NVIDIA CORP",
+  "form": "8-K",
+  "filing_date": "2026-11-20",
+  "eight_k_items": ["2.02", "9.01"],
+  "eight_k_items_summary": "Item 2.02 Results of Operations; Item 9.01 Financial Statements",
+  "is_inline_xbrl": true,
+  "materiality_score": 86.0,
+  "priority_score": 88.5,
+  "urgency_tier": "critical",
+  "official_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000215/nvda-20261120.htm"
+}
+```
+
+Sample `SEC_FILING_BRIEF.md` Prioritized Filings:
+
+| Tier | Score | Form | Ticker | Company | Filing Date | 8-K Items / Context | Official Filing |
+| --- | ---: | --- | --- | --- | --- | --- | --- |
+| `CRITICAL` | `88.5` | `8-K` | `NVDA` | NVIDIA CORP | `2026-11-20` | Item 2.02 Results of Operations; Item 9.01 Financial Statements | [SEC Filing](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000215/nvda-20261120.htm) |
 
 ---
 
@@ -123,13 +160,6 @@ Example run (`company_tickers` + 2 company `submissions` + 2 `xbrl_companyfacts`
 
 ---
 
-## DevPulse Labs Ecosystem & Production Starter Kit
-
-- **Hosted Apify Actors & Intelligence Radars:** Explore the full **DevPulse Labs** catalog on Apify Store at [https://apify.com/devpulse_labs](https://apify.com/devpulse_labs).
-- **Build & Monetize Hardened MCP Servers Faster:** Grab the [**MCP Production Starter Kit ($29/$49)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — production-ready Python & TypeScript MCP server templates (`stdio` + Streamable HTTP) with DNS-pinned SSRF defense, Zero-PII scrubbing, rate-limit backoff, and micro-USD PPE budget circuit breakers.
-
----
-
 ## Testing
 
 ```bash
@@ -138,12 +168,9 @@ python3 -B -m unittest discover -s tests -p "test_*.py" -v
 
 ---
 
-## Hosted Cloud MCP & Companion DevPulse Labs Tools
+## Upgrade to Production Automation, White-Label Packs & 24×7 Hosted MCP
 
-- **Run Hosted on Apify Store:** [Apify Actor (`devpulse_labs/sec-edgar-13f-8k-radar-mcp`)](https://apify.com/devpulse_labs/sec-edgar-13f-8k-radar-mcp) — Pay-Per-Event pricing with a free tier.
-- **One-Click Hosted MCP Endpoint:** [`https://mcp.apify.com/?actors=devpulse_labs/sec-edgar-13f-8k-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/sec-edgar-13f-8k-radar-mcp) *(connect Claude Desktop, Cursor, or Windsurf using your Apify API token via `@apify/actors-mcp-server`).*
-- **Build Your Own Hardened MCP Servers:** [**MCP Server & AI Agent Guardrail Production Starter Kit (`$29` Starter / `$49` Pro)**](https://havsoul.gumroad.com/l/mcp-production-starter-kit) — 5 Python stdlib & TypeScript ESM `stdio` + Streamable HTTP templates with SSRF DNS-pinning, token-bucket rate limiting, prompt-injection quarantine, and micro-USD budget circuit breakers.
-- **Clip Web Tables & Technical Docs Offline:** [**Web Table & Docs Clipper Pro (`$19` Personal / `$49` Team)**](https://havsoul.gumroad.com/l/web-table-docs-clipper-pro) — 100% client-side Chrome extension (`connect-src 'none'`) exporting HTML tables (`colspan`/`rowspan`) & docs to GFM Markdown, deduplicated JSON, and Excel-safe UTF-8 CSV.
-- **Audit Websites for AI Search (GEO/SEO):** [**AI Search GEO/SEO Agency Delivery Kit (`$29` Solo / `$59` Agency)**](https://havsoul.gumroad.com/l/ai-geo-audit-agency-kit) + free browser [**DevPulse GEO Tools (`llms.txt`, 14 AI Bots `robots.txt` & JSON-LD)**](https://allengoldon.github.io/llms-txt-geo-tools/).
-- **Save 60%+ With the Flagship Bundle:** [**DevPulse All-Access Bundle (`$99` Solo / `$149` Agency Unlimited)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle) **(`LIVE!`)** — flagship B2B engineering kits + Unified Audit Runner + All-18 Live Apify MCP Enterprise Bridge.
-- **Full Ecosystem Hub:** Explore all 24 MCP servers (18 live on Apify), 13 live Gumroad packs, 16 zero-upload browser suites, 2 live Chrome Web Store extensions, and 1 GitHub Action at [github.com/allengoldon](https://github.com/allengoldon).
+- **Vertical Toolkit:** [**US Regulatory, SEC EDGAR & Federal Register Intelligence Pack**](https://havsoul.gumroad.com/l/us-regulatory-sec-federal-register-pack) — Production compliance pipelines pairing SEC EDGAR 8-K/10-K/13F/XBRL monitoring with US Federal Register rulemaking alerts and Apify MCP bridge scripts.
+- **Full 10-in-1 Engineering, FinOps, GEO & DevSecOps Suite (Save 60%+):** Unlock the [**DevPulse All-Access Bundle ($99 Solo / $149 Team)**](https://havsoul.gumroad.com/l/devpulse-all-access-bundle).
+- **Automated GitHub CI/CD PR Blocking Gate:** Enforce OpenAPI diffs, security headers, `llms.txt`, and SSRF checks on every PR with [**DevPulse AI-Ready PR Gate (GitHub Marketplace)**](https://github.com/marketplace/actions/devpulse-ai-ready-pr-gate).
+- **24×7 Hosted Cloud MCP & Apify Store:** Run zero-config scheduled jobs on [Apify Store (`devpulse_labs/sec-edgar-13f-8k-radar-mcp`)](https://apify.com/devpulse_labs/sec-edgar-13f-8k-radar-mcp) or wire Claude Desktop, Cursor, and Windsurf directly to [`https://mcp.apify.com/?actors=devpulse_labs/sec-edgar-13f-8k-radar-mcp`](https://mcp.apify.com/?actors=devpulse_labs/sec-edgar-13f-8k-radar-mcp) · [GitHub Source](https://github.com/allengoldon/sec-edgar-13f-8k-radar-mcp).

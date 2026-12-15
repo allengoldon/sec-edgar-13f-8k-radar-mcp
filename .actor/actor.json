@@ -13,5 +13,15 @@
   "storages": {
     "dataset": "./dataset_schema.json"
   },
-  "dockerfile": "../Dockerfile"
+  "dockerfile": "../Dockerfile",
+  "seoTitle": "SEC EDGAR 8-K, 10-K, 13F & XBRL Filing Radar MCP",
+  "seoDescription": "Zero-config SEC EDGAR MCP querying official Submissions, EFTS, and XBRL CompanyFacts APIs for 8-K, 10-K, 13F-HR, and Form 4 filings with no API keys.",
+  "categories": [
+    "MCP_SERVER",
+    "BUSINESS",
+    "DEVELOPER_TOOLS",
+    "AI"
+  ],
+  "readme": "../README.md",
+  "webServerMcpPath": "/mcp"
 }
